@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="STRAHL para Construtoras: CMA, Quadros de Distribuição e Caixas para Hidrômetros homologados pelas concessionárias de energia e saneamento em todo o Brasil. Uma linha para cada fase da obra." />
+  <title>STRAHL para Construtoras | CMA · Quadros de Distribuição · Medição de Água</title>
+
+  <!-- ======================================================
+       FONTES (remova se usar em ambiente offline)
+  ====================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================
+       VARIÁVEIS E RESET — PALETA STRAHL
+    ====================================================== */
+    :root {
+      --vermelho:      #cd1719;
+      --vermelho-esc:  #a81214;
+      --laranja:       #ef7d00;
+      --laranja-claro: #ff9a2e;
+      --azul:          #004972;
+      --azul-claro:    #005f95;
+      --cinza:         #999999;
+      --cinza-claro:   #f5f5f5;
+      --cinza-borda:   #e0e0e0;
+      --cinza-card:    #f9f9f9;
+      --branco:        #FFFFFF;
+      --texto:         #1a1a1a;
+      --texto-muted:   #666666;
+      --radius:        8px;
+      --shadow:        0 2px 16px rgba(0,0,0,.10);
+      --shadow-hover:  0 6px 28px rgba(0,0,0,.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--branco);
+      color: var(--texto);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a   { color: var(--vermelho); text-decoration: none; }
+    a:hover { color: var(--vermelho-esc); }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ======================================================
+       UTILITÁRIOS
+    ====================================================== */
+    .tag {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+      border: 1.5px solid var(--laranja);
+      color: var(--laranja);
+      margin-bottom: 12px;
+    }
+    a.tag { transition: background .15s, color .15s; }
+    a.tag:hover { background: var(--laranja); color: var(--branco); }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--texto);
+      margin-bottom: 16px;
+    }
+    .section-title span { color: var(--vermelho); }
+
+    .section-subtitle {
+      font-size: .95rem;
+      color: var(--texto-muted);
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+
+    .divider {
+      width: 56px;
+      height: 3px;
+      background: var(--vermelho);
+      margin: 16px 0 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform .18s, box-shadow .18s, background .18s;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+    .btn-primary { background: var(--vermelho); color: var(--branco); }
+    .btn-primary:hover { background: var(--vermelho-esc); color: var(--branco); }
+
+    .btn-outline { background: transparent; color: var(--branco); border: 2px solid var(--branco); }
+    .btn-outline:hover { background: var(--branco); color: var(--vermelho); }
+
+    .btn-outline-dark { background: transparent; color: var(--vermelho); border: 2px solid var(--vermelho); }
+    .btn-outline-dark:hover { background: var(--vermelho); color: var(--branco); }
+
+    /* ======================================================
+       BARRA DE TOPO / NAV
+    ====================================================== */
+    .topbar {
+      background: var(--branco);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--cinza-borda);
+      box-shadow: 0 1px 8px rgba(0,0,0,.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .topbar-logo { display: flex; align-items: center; gap: 14px; }
+    .topbar-logo img { height: 50px; width: auto; object-fit: contain; }
+
+    .topbar-logo .brand-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--cinza);
+      border-left: 2px solid var(--cinza-borda);
+      padding-left: 14px;
+    }
+    .topbar-logo .brand-tagline span { color: var(--vermelho); display: block; }
+
+    .topbar-nav { display: flex; align-items: center; gap: 4px; }
+    .topbar-nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--texto-muted);
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: color .15s, background .15s;
+    }
+    .topbar-nav a:hover { color: var(--vermelho); background: rgba(205,23,25,.06); }
+
+    .topbar-cta {
+      font-size: .72rem !important;
+      padding: 8px 20px !important;
+      background: rgba(0,0,0,.10) !important;
+      color: var(--texto) !important;
+      border: 1.5px solid rgba(0,0,0,.18) !important;
+    }
+    .topbar-cta:hover {
+      background: var(--vermelho) !important;
+      color: var(--branco) !important;
+      border-color: var(--vermelho) !important;
+    }
+
+    /* ======================================================
+       HERO
+    ====================================================== */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #1e1e1e;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/images/hero-construtoras.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      filter: brightness(.42) saturate(.7);
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(26,26,26,.93) 35%, rgba(26,26,26,.5) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 52px 24px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .hero-logo { height: 104px; width: auto; object-fit: contain; margin-bottom: 32px; opacity: .95; }
+    .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .hero-eyebrow .line { width: 40px; height: 2px; background: var(--branco); }
+    .hero-eyebrow span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--branco);
+    }
+    .hero h1 { font-size: clamp(2.3rem, 5.2vw, 4.2rem); color: var(--branco); max-width: 820px; margin-bottom: 8px; }
+    .hero h1 .accent { color: var(--laranja); }
+    .hero-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(.85rem, 1.4vw, 1rem);
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 24px;
+    }
+    .hero-desc { font-size: clamp(.9rem, 1.4vw, 1rem); color: rgba(255,255,255,.82); max-width: 600px; margin-bottom: 40px; line-height: 1.8; }
+    .hero-desc strong { color: var(--branco); }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+    .hero-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--branco);
+    }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--laranja); flex-shrink: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    /* ======================================================
+       SEÇÕES GERAIS
+    ====================================================== */
+    .section { padding: 80px 0; background: var(--branco); }
+    .section-alt { background: var(--cinza-claro); }
+
+    .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .overview-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+
+    .feature-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--branco);
+      border: 1px solid var(--cinza-borda);
+      padding: 14px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .feature-chip-icon {
+      width: 34px; height: 34px; border-radius: 6px;
+      background: rgba(205,23,25,.08);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: var(--vermelho);
+    }
+    .feature-chip-icon svg { display: block; stroke: var(--vermelho); }
+    .feature-chip-text strong { display: block; font-family: 'Montserrat', sans-serif; font-size: .76rem; font-weight: 700; color: var(--texto); margin-bottom: 2px; }
+    .feature-chip-text span { font-size: .71rem; color: var(--texto-muted); }
+
+    .overview-image-wrap { position: relative; }
+    .overview-image-wrap img { width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.15); background:var(--branco); }
+    .overview-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--vermelho); color: var(--branco);
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: .88rem;
+      padding: 18px 20px; border-radius: 10px; text-align: center; line-height: 1.3;
+      box-shadow: 0 8px 24px rgba(205,23,25,.35);
+    }
+
+    /* ======================================================
+       DIFERENCIAIS / FASES DA OBRA
+    ====================================================== */
+    .differentials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 16px; }
+    .differentials-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .diff-card {
+      background: var(--branco);
+      border: 1px solid var(--cinza-borda);
+      border-radius: 12px;
+      padding: 32px;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .diff-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--vermelho), var(--laranja));
+      opacity: 0; transition: opacity .2s;
+    }
+    .diff-card:hover { border-color: var(--vermelho); transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .diff-card:hover::before { opacity: 1; }
+    .diff-card-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(205,23,25,.08);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .diff-card-icon svg { stroke: var(--vermelho); }
+    .diff-card-num { font-family: 'Montserrat', sans-serif; font-size: 2.4rem; font-weight: 900; color: rgba(205,23,25,.1); line-height: 1; margin-bottom: 12px; }
+    .diff-card h3 { font-size: 1rem; color: var(--texto); margin-bottom: 12px; }
+    .diff-card p { font-size: .85rem; color: var(--texto-muted); line-height: 1.7; }
+    .diff-card-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .diff-card-links a.tag { margin: 0; }
+
+    .iso-badge {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--branco); border: 1.5px solid rgba(0,73,114,.25);
+      border-radius: 10px; padding: 20px 24px; margin-top: 32px; box-shadow: var(--shadow);
+    }
+    .iso-badge img { height: 60px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .iso-badge-text strong { display: block; font-family: 'Montserrat', sans-serif; font-size: .88rem; font-weight: 700; color: var(--azul); }
+    .iso-badge-text span { font-size: .8rem; color: var(--texto-muted); }
+
+    /* ======================================================
+       MAPA DE HOMOLOGAÇÃO POR CONCESSIONÁRIA
+    ====================================================== */
+    .homolog-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 8px; }
+    .homolog-card {
+      background: var(--branco); border: 1px solid var(--cinza-borda); border-radius: 10px;
+      padding: 20px 18px; box-shadow: var(--shadow);
+    }
+    .homolog-card h4 {
+      font-family: 'Montserrat', sans-serif; font-size: .78rem; font-weight: 700;
+      color: var(--vermelho); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px;
+      padding-bottom: 10px; border-bottom: 2px solid var(--cinza-claro);
+    }
+    .homolog-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .homolog-card ul li { font-size: .76rem; color: var(--texto-muted); line-height: 1.4; }
+
+    /* ======================================================
+       BLOCOS DE SÉRIE
+    ====================================================== */
+    .serie-block { padding: 80px 0; background: var(--branco); }
+    .serie-block.alt { background: var(--cinza-claro); }
+
+    .serie-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin-bottom: 40px; flex-wrap: wrap; }
+    .serie-header > div:first-child { flex: 1; min-width: 0; }
+
+    .serie-badge-big {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      min-width: 128px; padding: 16px 20px; background: rgba(205,23,25,.06);
+      border: 2px solid var(--vermelho); border-radius: 10px;
+      font-family: 'Montserrat', sans-serif; text-align: center; flex-shrink: 0;
+    }
+    .serie-badge-big .label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); }
+    .serie-badge-big .value { font-size: 1.4rem; font-weight: 900; color: var(--vermelho); line-height: 1; }
+    .serie-badge-big .unit { font-size: .62rem; color: var(--cinza); margin-top: 3px; }
+
+    .serie-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 40px; }
+
+    .product-card {
+      background: var(--branco); border: 1px solid var(--cinza-borda); border-radius: 10px;
+      overflow: hidden; transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .product-card:hover { border-color: var(--vermelho); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .product-card img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--branco); padding: 10px; }
+    .product-card .card-label { padding: 10px 14px; font-family: 'Montserrat', sans-serif; font-size: .7rem; font-weight: 600; color: var(--texto); border-top: 1px solid var(--cinza-borda); }
+
+    .serie-specs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .spec-item {
+      display: flex; gap: 14px; align-items: flex-start; padding: 18px 16px;
+      background: var(--branco); border-radius: 8px; border-left: 3px solid var(--vermelho);
+      box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s;
+    }
+    .spec-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .spec-item .spec-icon { flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; }
+    .spec-icon svg { display: block; stroke: var(--vermelho); }
+    .spec-item strong { display: block; font-family: 'Montserrat', sans-serif; font-size: .77rem; font-weight: 700; color: var(--texto); margin-bottom: 4px; }
+    .spec-item p { font-size: .77rem; color: var(--texto-muted); line-height: 1.6; }
+
+    /* ======================================================
+       ESPECIFICAÇÕES TÉCNICAS
+    ====================================================== */
+    .spec-table-section { padding: 48px 0 80px; background: var(--cinza-claro); }
+    .spec-grid-two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .spec-image-block img { width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+
+    .spec-table { width: 100%; border-collapse: collapse; font-size: .82rem; background: var(--branco); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .spec-table caption { font-family: 'Montserrat', sans-serif; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-muted); text-align: left; caption-side: top; padding: 0 0 10px; }
+    .spec-table th { background: var(--vermelho); color: var(--branco); font-family: 'Montserrat', sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 10px 14px; text-align: left; }
+    .spec-table td { padding: 9px 14px; border-bottom: 1px solid var(--cinza-borda); color: var(--texto); }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table tr:hover td { background: rgba(205,23,25,.04); }
+    .spec-table .highlight { font-weight: 700; color: var(--vermelho); }
+
+    /* ======================================================
+       SEGMENTOS DE APLICAÇÃO
+    ====================================================== */
+    .applications-full { padding: 80px 0; background: var(--branco); }
+    .app-table-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 8px; }
+    .app-table-card { background: var(--branco); border: 1px solid var(--cinza-borda); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+    .app-table-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .app-table-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; filter: brightness(.8) saturate(.9); }
+    .app-table-content { padding: 16px 18px 20px; }
+    .app-table-content h4 { font-size: .85rem; color: var(--texto); margin-bottom: 6px; }
+    .app-table-content p { font-size: .76rem; color: var(--texto-muted); line-height: 1.6; }
+
+    /* ======================================================
+       BANNER CTA
+    ====================================================== */
+    .cta-banner { padding: 72px 0; background: #1e1e1e; position: relative; overflow: hidden; }
+    .cta-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(26,26,26,.92) 35%, rgba(26,26,26,.45) 100%); }
+    .cta-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+    .cta-logo { height: 44px; width: auto; object-fit: contain; margin-bottom: 24px; opacity: .9; }
+    .cta-title { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--branco); margin-bottom: 16px; }
+    .cta-title span { color: var(--laranja); }
+    .cta-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+    .cta-list li { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: rgba(255,255,255,.85); }
+    .cta-list li::before { content: '\2713'; font-size: 1rem; font-weight: 700; color: var(--laranja); flex-shrink: 0; }
+    .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ======================================================
+       RODAPÉ
+    ====================================================== */
+    footer { background: var(--vermelho-esc); padding: 16px 0 16px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; margin-bottom: 16px; align-items: start; }
+    .footer-brand { display: flex; flex-direction: column; align-items: flex-start; }
+    .footer-brand img { height: 43px; width: auto; max-width: 100%; display: block; }
+    .footer-brand p { font-size: .8rem; color: rgba(255,255,255,.7); max-width: 260px; line-height: 1.75; margin-top: 6px; }
+    .footer-col h5 { font-family: 'Montserrat', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--laranja); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { font-size: .8rem; color: rgba(255,255,255,.8); margin-bottom: 8px; }
+    .footer-col ul li a { color: rgba(255,255,255,.65); transition: color .15s; }
+    .footer-col ul li a:hover { color: var(--branco); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.15); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; font-size: .73rem; color: rgba(255,255,255,.5); flex-wrap: wrap; gap: 12px; }
+    .footer-bottom a { color: rgba(255,255,255,.5); }
+    .footer-bottom a:hover { color: var(--branco); }
+
+    /* ======================================================
+       DOWNLOAD / CONTATO CTA BOX
+    ====================================================== */
+    .download-cta {
+      margin-top: 40px; padding: 20px 24px; background: var(--branco);
+      border: 1px solid var(--cinza-borda); border-left: 4px solid var(--vermelho);
+      border-radius: 0 10px 10px 0; display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap; box-shadow: var(--shadow);
+    }
+    .download-cta p { font-size: .88rem; color: var(--texto-muted); margin: 0; line-height: 1.6; }
+    .download-cta p strong { color: var(--texto); }
+    .download-cta .btn { font-size: .72rem !important; padding: 9px 18px !important; white-space: nowrap; letter-spacing: .06em; }
+
+    /* ======================================================
+       HAMBURGUER MENU
+    ====================================================== */
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; border-radius: 6px; transition: background .15s; flex-shrink: 0; }
+    .hamburger:hover { background: rgba(0,0,0,.06); }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--texto); border-radius: 2px; transition: transform .28s, opacity .2s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--branco); border-top: 1px solid var(--cinza-borda); border-bottom: 3px solid var(--vermelho);
+      box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 12px 20px 20px; z-index: 98;
+      flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Montserrat', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+      color: var(--texto-muted); padding: 11px 12px; border-radius: 6px; transition: color .15s, background .15s; text-decoration: none;
+    }
+    .mobile-menu a:hover, .mobile-menu a:active { color: var(--vermelho); background: rgba(205,23,25,.07); }
+    .mobile-menu .btn-primary { margin-top: 10px; text-align: center; justify-content: center; width: 100%; font-size: .8rem !important; padding: 12px 20px !important; }
+
+    /* ======================================================
+       RESPONSIVO
+    ====================================================== */
+    @media (max-width: 1024px) {
+      .differentials-grid { grid-template-columns: 1fr 1fr; }
+      .differentials-grid.cols-4 { grid-template-columns: 1fr 1fr; }
+      .homolog-grid { grid-template-columns: repeat(3, 1fr); }
+      .overview-grid { grid-template-columns: 1fr; }
+      .overview-image-wrap { margin-top: 32px; }
+      .spec-grid-two { grid-template-columns: 1fr; }
+      .app-table-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-nav { display: none; }
+      .hamburger { display: flex; }
+      .differentials-grid { grid-template-columns: 1fr; }
+      .differentials-grid.cols-4 { grid-template-columns: 1fr; }
+      .homolog-grid { grid-template-columns: 1fr 1fr; }
+      .app-table-grid { grid-template-columns: 1fr; }
+      .cta-inner { grid-template-columns: 1fr; }
+      .serie-products { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-brand { margin-top: 24px; }
+      .overview-badge { bottom: -10px; right: -10px; }
+      .serie-block, .section, .applications-full { padding: 60px 0; }
+      .serie-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .serie-header > div:first-child { width: 100%; }
+      .serie-badge-big { align-self: flex-start; }
+      .section-title { font-size: clamp(1.3rem, 5vw, 1.9rem); }
+      .download-cta { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .download-cta a.btn { width: 100%; text-align: center; justify-content: center; white-space: normal; flex-shrink: unset; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { padding: 8px 16px; }
+      .homolog-grid { grid-template-columns: 1fr; }
+      .serie-products { grid-template-columns: 1fr 1fr; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { text-align: center; justify-content: center; }
+      .serie-block, .section, .applications-full { padding: 48px 0; }
+      .section-title { font-size: clamp(1.15rem, 5vw, 1.5rem); }
+      .section-subtitle { margin-bottom: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====================================================
+     BARRA DE NAVEGAÇÃO
+==================================================== -->
+<nav class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-logo">
+      <img src="assets/images/logo-colorido-transp.png" alt="STRAHL" />
+      <div class="brand-tagline">
+        <span>Construtoras</span>
+        CMA · Quadros e Caixas de Medição
+      </div>
+    </div>
+    <div class="topbar-nav">
+      <a href="#fases">Fase da Obra</a>
+      <a href="#cma">CMA</a>
+      <a href="#quadros">QDs</a>
+      <a href="#hidrometros">Caixa UMA</a>
+      <a href="#homologacao">Concessionárias</a>
+      <a href="https://api.whatsapp.com/send/?phone=5511960381672&text=Ol%C3%A1%21+Sou+de+uma+construtora+e+quero+saber+mais+sobre+as+linhas+CMA%2C+Quadros+e+Caixas+para+Hidr%C3%B4metros+da+STRAHL.&type=phone_number&app_absent=0" class="btn btn-primary topbar-cta" target="_blank" rel="noopener">Falar com Especialista</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+    <a href="#fases">Fase da Obra</a>
+    <a href="#cma">CMA</a>
+    <a href="#quadros">QDs</a>
+    <a href="#hidrometros">Caixa UMA</a>
+    <a href="#homologacao">Concessionárias</a>
+    <a href="https://api.whatsapp.com/send/?phone=5511960381672&text=Ol%C3%A1%21+Sou+de+uma+construtora+e+quero+saber+mais+sobre+as+linhas+CMA%2C+Quadros+e+Caixas+para+Hidr%C3%B4metros+da+STRAHL.&type=phone_number&app_absent=0" class="btn btn-primary" target="_blank" rel="noopener">Falar com Especialista</a>
+  </div>
+</nav>
+
+<!-- ====================================================
+     HERO
+==================================================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="line"></div>
+      <span>STRAHL para Construtoras</span>
+    </div>
+
+    <h1>A STRAHL tem um produto <span class="accent">para cada fase da sua obra.</span></h1>
+    <p class="hero-tagline">Soluções para Cada Etapa da Construção</p>
+
+    <p class="hero-desc">
+      De <strong>Centros de Medição Agrupada (CMA)</strong> a <strong>Quadros de Distribuição</strong> e
+      <strong>Caixas para Hidrômetros</strong>, a STRAHL entrega uma linha completa para construtoras, com
+      customização de acordo com a <strong>concessionária de energia e saneamento</strong> da sua região.
+    </p>
+
+    <div class="hero-badges">
+      <div class="hero-badge"><div class="dot"></div> Homologado em Todo Brasil</div>
+      <div class="hero-badge"><div class="dot"></div> CMAs, Quadros e Caixas de Medição</div>
+      <div class="hero-badge"><div class="dot"></div> Projeto Sob Medida</div>
+      <div class="hero-badge"><div class="dot"></div> ISO 9001</div>
+      <div class="hero-badge"><div class="dot"></div> Desde 1986</div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="https://api.whatsapp.com/send/?phone=5511960381672&text=Ol%C3%A1%21+Sou+de+uma+construtora+e+quero+saber+mais+sobre+as+linhas+CMA%2C+Quadros+e+Caixas+para+Hidr%C3%B4metros+da+STRAHL.&type=phone_number&app_absent=0" class="btn btn-primary" style="background:var(--laranja);color:#fff;" target="_blank" rel="noopener">Falar com Especialista</a>
+      <a href="#fases" class="btn btn-outline">Que Fase é a Sua Obra?</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SEÇÃO: QUE FASE ESTÁ A SUA OBRA?
+==================================================== -->
+<section class="section" id="fases">
+  <div class="container">
+    <div class="tag">Descubra Sua Linha</div>
+    <h2 class="section-title">Que Fase <span>Está a Sua Obra?</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      A STRAHL tem uma linha que atende cada etapa da construção civil, com flexibilidade e
+      customização de acordo com a concessionária de energia e saneamento da sua região.
+    </p>
+
+    <div class="differentials-grid cols-4">
+
+      <div class="diff-card">
+        <div class="diff-card-icon"><svg width="22" height="22" aria-hidden="true"><use href="#ic-gear"/></svg></div>
+        <div class="diff-card-num">01</div>
+        <h3>Projeto e Aprovação</h3>
+        <p>
+          Definição do padrão de entrada de energia e água junto à concessionária local: a etapa que
+          decide qual CMA e qual Caixa para Hidrômetro serão homologados para o seu empreendimento.
+        </p>
+        <div class="diff-card-links">
+          <a href="#cma" class="tag">CMA</a>
+          <a href="#hidrometros" class="tag">Medição de Água</a>
+        </div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-card-icon"><svg width="22" height="22" aria-hidden="true"><use href="#ic-building"/></svg></div>
+        <div class="diff-card-num">02</div>
+        <h3>Fundação e Estrutura</h3>
+        <p>
+          Passagem de eletrodutos, prumadas hidráulicas e fixação das caixas para concreto moldado:
+          o momento de prever os shafts que vão receber quadros e caixas para hidrômetro modulares.
+        </p>
+        <div class="diff-card-links">
+          <a href="#quadros" class="tag">Quadros</a>
+          <a href="#hidrometros" class="tag">Medição de Água</a>
+          <span class="tag" style="cursor:default;">Quadro Robô</span>
+          <span class="tag" style="cursor:default; font-size:.72rem; letter-spacing:.02em; padding:5px 10px;">Unidades Combinadas</span>
+        </div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-card-icon"><svg width="22" height="22" aria-hidden="true"><use href="#ic-wrench"/></svg></div>
+        <div class="diff-card-num">03</div>
+        <h3>Instalações Elétricas e Hidrossanitárias</h3>
+        <p>
+          Fixação dos quadros de distribuição, montagem do CMA no muro ou poste e instalação das
+          caixas individuais de medição de água por unidade.
+        </p>
+        <div class="diff-card-links">
+          <a href="#cma" class="tag">CMA</a>
+          <a href="#quadros" class="tag">Quadros</a>
+          <a href="#hidrometros" class="tag">Medição de Água</a>
+        </div>
+      </div>
+
+      <div class="diff-card">
+        <div class="diff-card-icon"><svg width="22" height="22" aria-hidden="true"><use href="#ic-key"/></svg></div>
+        <div class="diff-card-num">04</div>
+        <h3>Acabamento e Entrega (Habite-se)</h3>
+        <p>
+          Vistoria da concessionária e ligação definitiva de energia e água: o CMA e as Caixas para
+          Hidrômetros precisam estar no padrão homologado para não atrasar a entrega da obra.
+        </p>
+        <div class="diff-card-links">
+          <a href="#cma" class="tag">CMA</a>
+          <a href="#hidrometros" class="tag">Medição de Água</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SEÇÃO: SOBRE A LINHA CONSTRUTORAS
+==================================================== -->
+<section class="section section-alt" id="sobre">
+  <div class="container">
+    <div class="overview-grid">
+      <div class="overview-text">
+        <div class="tag">Linha Completa</div>
+        <h2 class="section-title">Uma Linha STRAHL<br><span>para Cada Etapa da Obra</span></h2>
+        <div class="divider"></div>
+        <p style="color:var(--texto-muted); font-size:.92rem; line-height:1.8; margin-bottom:16px;">
+          Com <strong style="color:var(--vermelho)">40 anos de mercado</strong> e certificação NBR ISO 9001,
+          a STRAHL desenvolveu, para construtoras, uma linha que cobre da aprovação do projeto junto à
+          concessionária até a entrega das chaves: Centros de Medição Agrupada, Quadros de Distribuição
+          e Caixas para Hidrômetros.
+        </p>
+        <p style="color:var(--texto-muted); font-size:.92rem; line-height:1.8;">
+          Cada produto é <strong style="color:var(--vermelho)">homologado pelas concessionárias</strong>
+          de energia e saneamento de cada estado, podendo ser <strong style="color:var(--vermelho)">montado
+          sob medida</strong>, de acordo com as especificações do seu projeto, reduzindo mão de obra e
+          retrabalho em campo.
+        </p>
+
+        <div class="overview-features">
+          <div class="feature-chip">
+            <div class="feature-chip-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-shield-check"/></svg></div>
+            <div class="feature-chip-text">
+              <strong>Homologação Nacional</strong>
+              <span>Aceito pelas concessionárias em todo o Brasil</span>
+            </div>
+          </div>
+          <div class="feature-chip">
+            <div class="feature-chip-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-map"/></svg></div>
+            <div class="feature-chip-text">
+              <strong>Por Concessionária</strong>
+              <span>Modelo certo para cada região do país</span>
+            </div>
+          </div>
+          <div class="feature-chip">
+            <div class="feature-chip-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-layers"/></svg></div>
+            <div class="feature-chip-text">
+              <strong>Modular e Escalável</strong>
+              <span>De 1 unidade a grandes condomínios</span>
+            </div>
+          </div>
+          <div class="feature-chip">
+            <div class="feature-chip-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-wrench"/></svg></div>
+            <div class="feature-chip-text">
+              <strong>Projeto Sob Medida</strong>
+              <span>A STRAHL monta de acordo com sua obra</span>
+            </div>
+          </div>
+          <div class="feature-chip">
+            <div class="feature-chip-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-award"/></svg></div>
+            <div class="feature-chip-text">
+              <strong>ISO 9001</strong>
+              <span>Processos produtivos certificados</span>
+            </div>
+          </div>
+          <div class="feature-chip">
+            <div class="feature-chip-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-factory"/></svg></div>
+            <div class="feature-chip-text">
+              <strong>Fábrica Brasileira</strong>
+              <span>Produção própria em São Paulo desde 1986</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overview-image-wrap">
+        <img src="assets/images/quadros-hero-collage.jpg" alt="Linha de Quadros de Distribuição STRAHL" />
+        <div class="overview-badge">Fábrica<br>Brasileira<br>Desde 1986</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SEÇÃO: DIFERENCIAIS STRAHL
+==================================================== -->
+<section class="section" id="diferenciais">
+  <div class="container">
+    <div class="tag">Por que STRAHL?</div>
+    <h2 class="section-title">O Diferencial <span>STRAHL para Construtoras</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      40 anos de suporte técnico e personalização. Escolher a STRAHL é optar por uma parceria técnica
+      direta com a fábrica, em qualquer estado do Brasil.
+    </p>
+
+    <div class="differentials-grid">
+      <div class="diff-card">
+        <div class="diff-card-num">01</div>
+        <h3>Engenharia Consultiva por Região</h3>
+        <p>
+          Cada concessionária de energia e saneamento tem seu próprio padrão. A equipe técnica da
+          STRAHL ajuda a especificar o modelo de CMA, quadro e caixa de hidrômetro certo para a
+          concessionária da sua obra.
+        </p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-card-num">02</div>
+        <h3>Customização Total: "A STRAHL Monta"</h3>
+        <p>
+          De acordo com as especificações do seu projeto: quadros com disjuntores e barramentos já
+          interligados, CMAs completos e Caixas para Hidrômetros montadas, prontos para agilizar a
+          instalação em campo.
+        </p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-card-num">03</div>
+        <h3>Homologação Nacional</h3>
+        <p>
+          Produtos aceitos por dezenas de concessionárias de energia e saneamento, de norte a sul do
+          Brasil, reduzindo o risco de atraso na aprovação do projeto e na entrega da obra.
+        </p>
+      </div>
+    </div>
+
+    <div class="iso-badge">
+      <img src="assets/images/iso9001-selo.jpg" alt="Certificação NBR ISO 9001" />
+      <div class="iso-badge-text">
+        <strong>Processos Certificados NBR ISO 9001</strong>
+        <span>
+          Toda a cadeia produtiva da STRAHL é auditada e certificada conforme a norma internacional
+          de gestão de qualidade, garantindo rastreabilidade e consistência em cada unidade produzida.
+        </span>
+      </div>
+    </div>
+
+    <div style="margin-top:32px; padding:20px 24px; background:var(--cinza-claro); border-radius:10px; border-left:4px solid var(--laranja);">
+      <p style="font-size:.86rem; color:var(--texto-muted); line-height:1.7;">
+        <strong style="color:var(--texto);">Precisa de mais do que CMA, Quadros e Caixas para Hidrômetros?</strong>
+        A STRAHL também fornece luminárias e acessórios elétricos complementares para sua obra.
+        Fale com nosso time técnico e leve o projeto completo para um único fornecedor.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SEÇÃO: HOMOLOGAÇÃO POR CONCESSIONÁRIA
+==================================================== -->
+<section class="section section-alt" id="homologacao">
+  <div class="container">
+    <div class="tag">Cobertura Nacional</div>
+    <h2 class="section-title">Homologado pelas <span>Concessionárias do Seu Estado</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      Os Centros de Medição Agrupada STRAHL são homologados pelas principais distribuidoras de energia
+      de todas as regiões do Brasil. As Caixas para Hidrômetros, Caixas para Individualização de
+      Medição de Água e Caixas UMA (Unidade de Medição de Água) seguem os padrões de SABESP, CAESB,
+      CORSAN, COPASA, SANASA, entre outras companhias de saneamento.
+    </p>
+
+    <div class="homolog-grid">
+      <div class="homolog-card">
+        <h4>Norte</h4>
+        <ul>
+          <li>CEA (Amapá)</li>
+          <li>Boa Vista RR / Oliveira</li>
+          <li>Celpa / Equatorial</li>
+          <li>Energisa Acre (Eletroacre)</li>
+          <li>Amazonas Energia / Oliveira</li>
+          <li>Energisa Rondônia (Ceron)</li>
+          <li>Energisa Tocantins (Celtins)</li>
+        </ul>
+      </div>
+      <div class="homolog-card">
+        <h4>Nordeste</h4>
+        <ul>
+          <li>Enel-CE</li>
+          <li>Energisa Paraíba / Borborema</li>
+          <li>Energisa Sergipe</li>
+          <li>Cemar / Equatorial</li>
+          <li>Equatorial Alagoas</li>
+          <li>Cepisa / Equatorial Piauí</li>
+          <li>Coelba, Celpe, Cosern (Neoenergia)</li>
+        </ul>
+      </div>
+      <div class="homolog-card">
+        <h4>Centro-Oeste</h4>
+        <ul>
+          <li>Equatorial Goiás</li>
+          <li>CEB (Neoenergia)</li>
+          <li>Energisa Mato Grosso do Sul</li>
+          <li>Energisa Mato Grosso</li>
+        </ul>
+      </div>
+      <div class="homolog-card">
+        <h4>Sudeste</h4>
+        <ul>
+          <li>Enel-SP · Enel-RJ · Light</li>
+          <li>Cemig · CPFL Energia</li>
+          <li>EDP Bandeirante · EDP Escelsa</li>
+          <li>ELFSM (Santa Maria-ES)</li>
+          <li>Elektro (Neoenergia)</li>
+          <li>Energisa Sudeste</li>
+          <li>SABESP · SANASA</li>
+        </ul>
+      </div>
+      <div class="homolog-card">
+        <h4>Sul</h4>
+        <ul>
+          <li>CEEE-RS (Equatorial)</li>
+          <li>RGE (Grupo CPFL)</li>
+          <li>Celesc · Copel</li>
+          <li>Energisa Sul · Eletrocar</li>
+          <li>CORSAN</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="font-size:.78rem; color:var(--texto-muted); margin-top:24px;">
+      Lista não exaustiva. Consulte nosso time técnico para confirmar a homologação na concessionária
+      da sua obra.
+    </p>
+  </div>
+</section>
+
+<!-- ====================================================
+     SÉRIE: CMA — CENTROS DE MEDIÇÃO AGRUPADA
+==================================================== -->
+<section class="serie-block" id="cma">
+  <div class="container">
+    <div class="serie-header">
+      <div>
+        <div class="tag">Centros de Medição Agrupada</div>
+        <h2 class="section-title">CMA: <span>Da 1ª Unidade ao Grande Condomínio</span></h2>
+        <div class="divider"></div>
+        <p style="color:var(--texto-muted); font-size:.88rem; max-width:640px;">
+          Sistema modular em policarbonato para agrupar medidores de energia, conforme a NBR 15820.
+          Composições prontas de 1 a 30 medidores, para muro lateral, muro frontal ou poste de
+          concreto, já no padrão exigido pela concessionária da sua região.
+        </p>
+      </div>
+      <div class="serie-badge-big">
+        <span class="label">Capacidade</span>
+        <span class="value">1–30</span>
+        <span class="unit">Medidores por CMA</span>
+      </div>
+    </div>
+
+    <div class="serie-products">
+      <div class="product-card">
+        <img src="assets/images/cma-produtos-individuais.jpg" alt="Caixas de medição individual STRAHL" loading="lazy" />
+        <div class="card-label">Centro de Medição Agrupada</div>
+      </div>
+      <div class="product-card">
+        <img src="assets/images/cma-aplicacao-poste.jpg" alt="CMA aplicado em poste de concreto" loading="lazy" />
+        <div class="card-label">Aplicação em Poste de Concreto</div>
+      </div>
+    </div>
+
+    <div class="serie-specs">
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-shield-check"/></svg></div>
+        <div>
+          <strong>Conforme NBR 15820</strong>
+          <p>Caixa para medidor de energia elétrica fabricada conforme a norma técnica brasileira, com tampa em policarbonato anti-UV e opção de visor de vidro.</p>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-layers"/></svg></div>
+        <div>
+          <strong>Modular por Flanges de União</strong>
+          <p>Caixas individuais, de barramento, de proteção geral e vazias se combinam para montar qualquer configuração, de composições básicas a CMAs de 30 medidores.</p>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-map"/></svg></div>
+        <div>
+          <strong>Homologado por Concessionária</strong>
+          <p>Modelos aceitos pelas principais distribuidoras de energia do Brasil: veja a <a href="#homologacao" style="text-decoration:underline;">cobertura por região</a>.</p>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-wrench"/></svg></div>
+        <div>
+          <strong>Pronto para Instalação</strong>
+          <p>Fecho compatível com lacre da concessionária, insertos de fixação em latão e peso reduzido, facilitando transporte e instalação em campo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="download-cta">
+      <p>Precisa da configuração de CMA certa para a sua obra? <strong>Fale com nosso time técnico</strong> e receba a especificação por concessionária.</p>
+      <a href="https://api.whatsapp.com/send/?phone=5511960381672&text=Ol%C3%A1%21+Preciso+de+um+CMA+%28Centro+de+Medi%C3%A7%C3%A3o+Agrupada%29+para+minha+obra.&type=phone_number&app_absent=0"
+         target="_blank" rel="noopener" class="btn btn-outline-dark" style="flex-shrink:0;">
+        Falar sobre CMA
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SÉRIE: QUADROS DE DISTRIBUIÇÃO
+==================================================== -->
+<section class="serie-block alt" id="quadros">
+  <div class="container">
+    <div class="serie-header">
+      <div>
+        <div class="tag">Quadros de Distribuição</div>
+        <h2 class="section-title">Quadros PREMIUM e PLUS: <span>Modernos e Versáteis</span></h2>
+        <div class="divider"></div>
+        <p style="color:var(--texto-muted); font-size:.88rem; max-width:640px;">
+          Linha de embutir para 12 a 48 disjuntores DIN, fabricada conforme IEC 60439-3, com trilhos
+          removíveis para montagem fora da caixa. Disponível em tampa branca ou fumê, além de
+          conjuntos ("miolos") já montados e interligados sob medida.
+        </p>
+      </div>
+      <div class="serie-badge-big">
+        <span class="label">Capacidade</span>
+        <span class="value">12–48</span>
+        <span class="unit">Disjuntores DIN</span>
+      </div>
+    </div>
+
+    <div class="serie-products">
+      <div class="product-card">
+        <img src="assets/images/quadros-premium-branca.jpg" alt="Quadros PREMIUM tampa branca" loading="lazy" />
+        <div class="card-label">PREMIUM · Tampa Branca (QD12 a QD48)</div>
+      </div>
+      <div class="product-card">
+        <img src="assets/images/quadros-premium-fume.jpg" alt="Quadros PREMIUM tampa fumê" loading="lazy" />
+        <div class="card-label">PREMIUM · Tampa Fumê</div>
+      </div>
+      <div class="product-card">
+        <img src="assets/images/quadros-miolo-concreto.jpg" alt="Miolo montado para caixa de concreto moldado" loading="lazy" />
+        <div class="card-label">Miolo Montado · Concreto Moldado</div>
+      </div>
+      <div class="product-card">
+        <img src="assets/images/quadros-miolo-din.jpg" alt="Miolo montado para caixa DIN" loading="lazy" />
+        <div class="card-label">Miolo Montado · Caixa DIN (até 48 disjuntores)</div>
+      </div>
+    </div>
+
+    <div class="serie-specs">
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-shield"/></svg></div>
+        <div>
+          <strong>IEC 60439-3 · IP 40</strong>
+          <p>Fabricado de acordo com a norma internacional para quadros de distribuição residenciais/comerciais, com trilho DIN 35mm incluso em todos os modelos.</p>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-wrench"/></svg></div>
+        <div>
+          <strong>"A STRAHL Monta Seu Quadro"</strong>
+          <p>Conjuntos completos, montados e interligados: trilhos, disjuntores, DR e barramentos já instalados, de acordo com as especificações do seu projeto.</p>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-layers"/></svg></div>
+        <div>
+          <strong>Caixas para Sistemas VDI</strong>
+          <p>Quadros de embutir para voz, dados e internet (8017/VDI, 8011/VDI) e caixas de passagem, com tampa de encaixe rápido e design moderno.</p>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-gear"/></svg></div>
+        <div>
+          <strong>Montagem Fora da Caixa</strong>
+          <p>Trilhos DIN removíveis permitem montar todo o miolo fora do quadro, agilizando a instalação elétrica em obra e reduzindo custo de mão de obra.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="download-cta">
+      <p>Quer um quadro pronto, montado conforme seu projeto elétrico? <strong>Fale com nosso time técnico.</strong></p>
+      <a href="https://api.whatsapp.com/send/?phone=5511960381672&text=Ol%C3%A1%21+Preciso+de+Quadros+de+Distribui%C3%A7%C3%A3o+para+minha+obra.&type=phone_number&app_absent=0"
+         target="_blank" rel="noopener" class="btn btn-outline-dark" style="flex-shrink:0;">
+        Falar sobre Quadros
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SÉRIE: MEDIÇÃO DE ÁGUA (CAIXAS PARA HIDRÔMETROS, INDIVIDUALIZAÇÃO E UMA)
+==================================================== -->
+<section class="serie-block" id="hidrometros">
+  <div class="container">
+    <div class="serie-header">
+      <div>
+        <div class="tag">Individualização de Água</div>
+        <h2 class="section-title">Caixas para Hidrômetros <span>e Individualização de Água</span></h2>
+        <div class="divider"></div>
+        <p style="color:var(--texto-muted); font-size:.88rem; max-width:640px;">
+          A STRAHL produz e comercializa Caixas para Hidrômetros, Caixas para Individualização de
+          Medição de Água e Caixas UMA (Unidade de Medição de Água), em policarbonato, modulares e
+          empilháveis, com escala de 1 a 4 ou mais pontos de medição por coluna. Assim como as caixas
+          de medição de energia, são homologadas pela concessionária de saneamento de cada região.
+        </p>
+      </div>
+      <div class="serie-badge-big">
+        <span class="label">Configuração</span>
+        <span class="value">1–4+</span>
+        <span class="unit">Pontos de Medição por Coluna</span>
+      </div>
+    </div>
+
+    <div class="serie-products" style="grid-template-columns: 1fr;">
+      <div class="product-card">
+        <img src="assets/images/hidrometro-linha-hr.jpg" alt="Linha de conjuntos montados 3191/HR1 a HR4" loading="lazy" style="aspect-ratio:auto;" />
+        <div class="card-label">Conjuntos Montados 3191/HR1 a HR4 · 1 a 4 Hidrômetros</div>
+      </div>
+    </div>
+
+    <!-- ====================================================
+         BOX: CAIXA UMA HOMOLOGADA POR CONCESSIONÁRIA
+    ==================================================== -->
+    <div style="margin-bottom:40px; padding:28px 24px; background:var(--cinza-claro); border:1px solid var(--cinza-borda); border-radius:12px;">
+      <div class="tag">Caixa UMA por Concessionária</div>
+      <h3 style="font-family:'Montserrat', sans-serif; font-size:1.05rem; color:var(--texto); margin-bottom:8px;">
+        Homologada nas Principais Concessionárias de Saneamento
+      </h3>
+      <p style="color:var(--texto-muted); font-size:.84rem; max-width:640px; margin-bottom:24px; line-height:1.7;">
+        A Caixa UMA (Unidade de Medição de Água) tem um modelo específico para cada companhia de
+        saneamento, já no padrão exigido para aprovação, sem necessidade de adaptação em obra.
+      </p>
+      <div class="serie-products" style="grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); margin-bottom:0;">
+        <div class="product-card">
+          <img src="assets/images/Sabesp.jpg" alt="Caixa UMA homologada SABESP" loading="lazy" style="aspect-ratio:1;" />
+          <div class="card-label">SABESP</div>
+        </div>
+        <div class="product-card">
+          <img src="assets/images/Caesb.jpg" alt="Caixa UMA homologada CAESB" loading="lazy" style="aspect-ratio:1;" />
+          <div class="card-label">CAESB</div>
+        </div>
+        <div class="product-card">
+          <img src="assets/images/Copasa.jpg" alt="Caixa UMA homologada COPASA" loading="lazy" style="aspect-ratio:1;" />
+          <div class="card-label">COPASA</div>
+        </div>
+        <div class="product-card">
+          <img src="assets/images/Corsan.jpg" alt="Caixa UMA homologada CORSAN" loading="lazy" style="aspect-ratio:1;" />
+          <div class="card-label">CORSAN</div>
+        </div>
+        <div class="product-card">
+          <img src="assets/images/Sanasa.jpg" alt="Caixa UMA homologada SANASA" loading="lazy" style="aspect-ratio:1;" />
+          <div class="card-label">SANASA</div>
+        </div>
+      </div>
+      <p style="font-size:.76rem; color:var(--texto-muted); margin-top:16px;">
+        Lista não exaustiva. Consulte nosso time técnico para a concessionária da sua obra.
+      </p>
+    </div>
+
+    <div class="serie-specs">
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-droplet"/></svg></div>
+        <div>
+          <strong>Kit Completo de Montagem</strong>
+          <p>Cada conjunto já vem com caixa, hidrômetro, tubetes, anéis de vedação e luva de conexão, pronto para instalar, sem depender de fornecedores separados.</p>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-map"/></svg></div>
+        <div>
+          <strong>Homologado por Concessionária</strong>
+          <p>Modelos específicos para SABESP, CAESB, CORSAN, COPASA e SANASA, entre outras companhias de saneamento do Brasil.</p>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-layers"/></svg></div>
+        <div>
+          <strong>Modular e Empilhável</strong>
+          <p>Escala de 1 a 4+ pontos de medição por coluna, ideal para prédios multifamiliares com medição individualizada por unidade.</p>
+        </div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-icon"><svg width="20" height="20" aria-hidden="true"><use href="#ic-wrench"/></svg></div>
+        <div>
+          <strong>"Montamos Conforme Projeto"</strong>
+          <p>Tampa transparente para leitura sem abrir a caixa e fácil acesso para inspeção de vazamentos. Montagem sob encomenda conforme especificação da obra.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="download-cta">
+      <p>Precisa individualizar a medição de água do seu empreendimento? <strong>Fale com nosso time técnico.</strong></p>
+      <a href="https://api.whatsapp.com/send/?phone=5511960381672&text=Ol%C3%A1%21+Preciso+de+Caixas+para+Hidr%C3%B4metros+para+minha+obra.&type=phone_number&app_absent=0"
+         target="_blank" rel="noopener" class="btn btn-outline-dark" style="flex-shrink:0;">
+        Falar sobre Medição de Água
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SEGMENTOS DE APLICAÇÃO
+==================================================== -->
+<section class="applications-full section-alt" id="aplicacoes">
+  <div class="container">
+    <div class="tag">Onde Aplicar</div>
+    <h2 class="section-title">Feito para o Dia a Dia da <span>Construção Civil</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">
+      Uma linha pensada para os empreendimentos mais comuns de construtoras e incorporadoras em
+      todo o Brasil.
+    </p>
+
+    <div class="app-table-grid">
+      <div class="app-table-card">
+        <img src="assets/images/hero-construtoras.jpg" alt="Residencial Multifamiliar" loading="lazy" />
+        <div class="app-table-content">
+          <h4>Residencial Multifamiliar</h4>
+          <p>CMA e Caixas para Hidrômetros individualizadas por unidade, com quadros de distribuição prontos para cada apartamento.</p>
+        </div>
+      </div>
+      <div class="app-table-card">
+        <img src="assets/images/cma-aplicacao-poste.jpg" alt="Loteamentos e Condomínios Horizontais" loading="lazy" />
+        <div class="app-table-content">
+          <h4>Loteamentos e Condomínios Horizontais</h4>
+          <p>CMAs em poste de concreto ou muro, no padrão exigido pela concessionária de cada loteamento.</p>
+        </div>
+      </div>
+      <div class="app-table-card">
+        <img src="assets/images/quadros-hero-collage.jpg" alt="Obras Comerciais e Corporativas" loading="lazy" />
+        <div class="app-table-content">
+          <h4>Obras Comerciais e Corporativas</h4>
+          <p>Quadros de distribuição PREMIUM e miolos montados sob medida para lojas, salas comerciais e escritórios.</p>
+        </div>
+      </div>
+      <div class="app-table-card">
+        <img src="assets/images/hidrometro-hero-collage.jpg" alt="Reforma e Retrofit Predial" loading="lazy" />
+        <div class="app-table-content">
+          <h4>Reforma e Retrofit Predial</h4>
+          <p>Individualização de água em prédios existentes e atualização de quadros e CMAs para o padrão vigente da concessionária.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     CTA — PROJETO SOB MEDIDA / CONTATO
+==================================================== -->
+<section class="cta-banner" id="contato">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2 class="cta-title">A STRAHL <span>Monta Seu Projeto</span></h2>
+        <p style="color:var(--branco); font-size:.9rem; margin-bottom:24px; max-width:480px;">
+          Diga em que fase sua obra está e qual a concessionária de energia e saneamento da região.
+          Nosso time monta a especificação certa de CMA, Quadro e Caixa para Hidrômetro para o seu projeto.
+        </p>
+        <ul class="cta-list">
+          <li>CMA customizado por concessionária de energia</li>
+          <li>Quadro de distribuição montado e interligado</li>
+          <li>Caixa para Hidrômetro conforme projeto hidráulico</li>
+          <li>Suporte técnico regional em todo o Brasil</li>
+        </ul>
+        <div class="cta-actions">
+          <a href="https://api.whatsapp.com/send/?phone=5511960381672&text=Ol%C3%A1%21+Sou+de+uma+construtora+e+quero+saber+mais+sobre+as+linhas+CMA%2C+Quadros+e+Caixas+para+Hidr%C3%B4metros+da+STRAHL.&type=phone_number&app_absent=0" class="btn btn-primary" style="background:var(--laranja);" target="_blank" rel="noopener">Falar com Especialista</a>
+          <a href="https://www.strahl.com" class="btn btn-outline" target="_blank" rel="noopener">Visitar Site STRAHL</a>
+        </div>
+      </div>
+
+      <div style="flex-shrink:0;">
+        <img src="assets/images/FACHADA-Strahl.jpg"
+             alt="Fachada da fábrica STRAHL"
+             style="width:280px; border-radius:12px; box-shadow:var(--shadow); background:var(--branco);"
+             loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     RODAPÉ
+==================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <img src="assets/images/logo-branco-footer.png" alt="STRAHL" />
+        <p>
+          Indústria de materiais elétricos e hidráulicos desde 1986.
+          Soluções para cada fase da obra, homologadas em todo o Brasil.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Linha Construtoras</h5>
+        <ul>
+          <li><a href="#fases">Que Fase é a Sua Obra?</a></li>
+          <li><a href="#cma">CMA (Medição Agrupada)</a></li>
+          <li><a href="#quadros">Quadros de Distribuição</a></li>
+          <li><a href="#hidrometros">Caixas para Hidrômetros</a></li>
+          <li><a href="#homologacao">Concessionárias Atendidas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contato</h5>
+        <ul>
+          <li>vendas@strahl.com</li>
+          <li>(11) 2818-3838</li>
+          <li>(11) 5026-2000</li>
+          <li>Av. Cel. Sezefredo Fagundes, 4600</li>
+          <li>CEP 02306-004, São Paulo, SP</li>
+          <li><a href="https://www.strahl.com" target="_blank" rel="noopener">www.strahl.com</a></li>
+          <li><a href="https://lojastrahl.com" target="_blank" rel="noopener">lojastrahl.com</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 STRAHL. Todos os direitos reservados.</span>
+      <span>STRAHL para Construtoras · ISO 9001 Certificado</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ▼ SVG Icon Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+  <symbol id="ic-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+  </symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  </symbol>
+  <symbol id="ic-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+  </symbol>
+  <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+  </symbol>
+  <symbol id="ic-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+  </symbol>
+  <symbol id="ic-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>
+  </symbol>
+  <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+  </symbol>
+  <symbol id="ic-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>
+  </symbol>
+  <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+  </symbol>
+  <symbol id="ic-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/>
+  </symbol>
+  <symbol id="ic-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+  </symbol>
+  <symbol id="ic-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.7s6 6.2 6 10.8a6 6 0 0 1-12 0c0-4.6 6-10.8 6-10.8z"/>
+  </symbol>
+</svg>
+
+<!-- ======================================================
+     HAMBURGUER MENU — JavaScript
+====================================================== -->
+<script>
+(function () {
+  var btn = document.getElementById('hamburger-btn');
+  var menu = document.getElementById('mobile-menu');
+  if (!btn || !menu) return;
+
+  function openMenu() {
+    menu.classList.add('open');
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-label', 'Fechar menu');
+  }
+  function closeMenu() {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Abrir menu');
+  }
+  btn.addEventListener('click', function () {
+    if (menu.classList.contains('open')) { closeMenu(); } else { openMenu(); }
+  });
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('click', function (e) {
+    if (!btn.contains(e.target) && !menu.contains(e.target)) { closeMenu(); }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 768) closeMenu();
+  });
+})();
+</script>
+
+</body>
+</html>
